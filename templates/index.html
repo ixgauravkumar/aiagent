@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>AI Docker Agent</title>
+</head>
+<body>
+
+<h2>🤖 AI Docker Agent</h2>
+
+<input id="cmd" type="text" placeholder="create nginx / start nginx" style="width:400px;">
+<button onclick="run()">Run</button>
+
+<pre id="output"></pre>
+
+<script>
+async function run() {
+    let cmd = document.getElementById("cmd").value;
+
+    let res = await fetch("/ai?query=" + encodeURIComponent(cmd));
+    let data = await res.json();
+
+    document.getElementById("output").innerText =
+        JSON.stringify(data, null, 2);
+}
+</script>
+
+</body>
+</html>
